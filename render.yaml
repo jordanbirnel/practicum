@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: georgia-tech-parking
+    runtime: docker
+    region: ohio
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: FLASK_ENV
+        value: production
+

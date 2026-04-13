@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Georgia Tech Parking Map</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Georgia Tech Parking Map</h1>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Sidebar - Events -->
+        <div class="sidebar">
+            <div class="sidebar-header">Events</div>
+            <table id="events-table" class="events-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Event</th>
+                        <th>Time</th>
+                        <th>Lots</th>
+                        <th>Guests</th>
+                    </tr>
+                </thead>
+                <tbody id="events-tbody">
+                    <tr><td colspan="5" style="text-align: center; padding: 20px;">Loading events...</td></tr>
+                </tbody>
+            </table>
+            <button id="add-event-btn">+ Add Event</button>
+        </div>
+
+        <!-- Right Section - Map -->
+        <div class="right-section">
+            <div class="map-container">
+                <img src="parking-map.png" class="pdf-map" alt="Georgia Tech Parking Map">
+                <div id="parking-overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="add-event-modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="close-add-event-btn" class="close-btn">&times;</button>
+            <h2 class="modal-title">Add New Event</h2>
+            <form id="event-form" class="event-form">
+                <div class="form-group">
+                    <label for="event-date">Date:</label>
+                    <input type="date" id="event-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-name">Event Name:</label>
+                    <input type="text" id="event-name" placeholder="e.g., Concert, Game, etc." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="start-hour">Start Hour:</label>
+                    <select id="start-hour" required>
+                        <option value="">Select start hour</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="end-hour">End Hour:</label>
+                    <select id="end-hour" required>
+                        <option value="">Select end hour</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="guest-count">Expected Guests:</label>
+                    <input type="number" id="guest-count" min="1" placeholder="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Affected Parking Lots:</label>
+                    <div id="location-checkboxes" class="checkbox-group"></div>
+                </div>
+
+                <button type="button" id="submit-event-btn" class="button">Add Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Parking Prediction Modal -->
+    <div id="popup" class="modal hidden">
+        <div class="modal-content">
+            <button id="close-popup" class="close-btn">&times;</button>
+            <h2 id="popup-title"></h2>
+            
+            <!-- Prediction form -->
+            <div id="prediction-form-section" class="prediction-form-section">
+                <label for="date-input">Date:</label>
+                <input type="date" id="date-input">
+
+                <label for="time-input">Time:</label>
+                <input type="time" id="time-input">
+
+                <button id="predict-btn">Get Prediction</button>
+            </div>
+
+            <!-- Prediction result -->
+            <div id="prediction-result" class="prediction-result hidden">
+                <h4>Prediction Result</h4>
+                <div id="result-status" class="status-badge"></div>
+                <p><strong>Date/Time:</strong> <span id="result-datetime"></span></p>
+                <p><strong>Occupancy Level:</strong> <span id="result-occupied"></span></p>
+                <button id="back-to-form-btn" class="secondary-btn">New Prediction</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Prevent all scrolling and zooming on page
+        document.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+        document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+        document.addEventListener('keydown', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'PageUp', 'PageDown'].includes(e.key)) {
+                e.preventDefault();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
